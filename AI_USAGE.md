@@ -9,13 +9,29 @@
 
 ### How AI Tools Were Used
 
-AI tools were used as development assistants during the project.
+### Specific CodeZero Activities
 
-1. **Understanding requirements:** Helped clarify technical requirements and break down complex features into smaller implementation tasks.
-2. **Implementation guidance:** Helped explore approaches for webhook delivery, retry mechanisms, idempotency, authentication, and database operations.
-3. **Debugging:** Assisted in understanding errors and investigating possible solutions.
-4. **Testing:** Helped identify edge cases and suggest test scenarios for backend functionality.
-5. **Documentation:** Assisted in organizing project documentation and explaining technical decisions.
+CodeZero was used as a development assistant during the implementation of WebhookOps.
+
+1. **Backend development:** Used CodeZero for guidance while developing and organizing Express API routes and backend components.
+   - Independent verification: Reviewed the implementation and tested the API endpoints.
+   - Outcome: Backend APIs were implemented and verified.
+
+2. **Webhook event processing:** Used CodeZero for assistance with event ingestion and idempotency handling.
+   - Independent verification: Tested event creation and duplicate-event handling.
+   - Outcome: Duplicate events were handled according to the idempotency logic.
+
+3. **Webhook delivery and retry handling:** Used CodeZero for guidance on delivery processing and retry scenarios.
+   - Independent verification: Tested successful deliveries, failed deliveries, and replay behavior.
+   - Outcome: Delivery processing and recovery workflows were verified.
+
+4. **Security:** Used CodeZero for guidance on authentication and webhook security implementation.
+   - Independent verification: Reviewed authentication behavior and tested protected APIs.
+   - Outcome: Authentication and security checks were implemented and tested.
+
+5. **Testing and debugging:** Used CodeZero to help investigate implementation issues and consider test scenarios.
+   - Independent verification: Ran the backend automated test suite and reviewed the results.
+   - Outcome: 78 backend tests passed with zero failures.
 
 ### Independent Verification
 
