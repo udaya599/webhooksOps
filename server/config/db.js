@@ -1,18 +1,25 @@
-const dns = require("dns");
-
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const mongoose = require("mongoose");
 
-const connectDB = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
+mongoose.set("autoIndex", false);
 
-    console.log("MongoDB connected successfully");
-  } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
-    process.exit(1);
-  }
+const connectionStates = {
+  0: "disconnected",
+  1: "connected",
+  2: "connecting",
+  3: "disconnecting",
 };
 
-module.exports = connectDB;
+async function connectDB() {
+  await mongoose.connect(process.env.MONGO_URI);
+  console.log("MongoDB connected successfully");
+}
+
+function getDatabaseStatus() {
+  return connectionStates[mongoose.connection.readyState] || "unknown";
+}
+
+module.exports = {
+  connectDB,
+  getDatabaseStatus,
+};

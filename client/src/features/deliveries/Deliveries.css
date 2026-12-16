@@ -1,0 +1,55 @@
+
+.deliveries-section {
+  margin-top: 35px;
+  padding: 24px;
+}
+
+.deliveries-section h2 {
+  margin-bottom: 20px;
+}
+
+.deliveries-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.delivery-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+.delivery-card h3 {
+  margin-bottom: 12px;
+  color: #e2e8f0;
+}
+
+.delivery-card p {
+  margin: 8px 0;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+.action-message {
+  margin: 12px 0;
+  color: #38bdf8;
+  font-size: 14px;
+}
+
+.delivery-card button {
+  margin-top: 12px;
+  padding: 9px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delivery-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

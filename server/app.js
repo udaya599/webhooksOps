@@ -2,7 +2,12 @@
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
+const { rateLimit } = require("express-rate-limit");
+const { getDatabaseStatus } = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const eventRoutes = require("./routes/eventRoutes");
+const webhookEndpointRoutes = require("./routes/webhookEndpointRoutes");
+const deliveryRoutes = require("./routes/deliveryRoutes");
 
 const app = express();
 
@@ -41,13 +46,20 @@ app.get("/", (req, res) => {
 
 // Health check
 app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "API is healthy",
-    database: "connected",
+  const database = getDatabaseStatus();
+  const ready = database === "connected";
+
+  res.status(ready ? 200 : 503).json({
+    success: ready,
+    message: ready ? "API is healthy" : "API is not ready",
+    database,
   });
 });
 
+app.use("/api/auth", authRoutes);
+app.use("/api/endpoints", webhookEndpointRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/deliveries", deliveryRoutes);
 // Not found handler
 app.use((req, res) => {
   res.status(404).json({
@@ -58,11 +70,43 @@ app.use((req, res) => {
 
 // Central error handler
 app.use((err, req, res, next) => {
-  console.error(err);
+  if (res.headersSent) {
+    return next(err);
+  }
 
-  res.status(err.statusCode || 500).json({
+  const requestedStatus =
+    err.code === 11000
+      ? 409
+      : err.name === "ValidationError" || err.name === "CastError"
+        ? 400
+        : err.statusCode || err.status;
+  const statusCode =
+    Number.isInteger(requestedStatus) &&
+    requestedStatus >= 400 &&
+    requestedStatus <= 599
+      ? requestedStatus
+      : 500;
+  const messages = {
+    400: "Invalid request",
+    401: "Authentication required",
+    403: "Forbidden",
+    404: "API route not found",
+    409: "Conflict",
+    413: "Request body too large",
+    422: "Invalid request",
+    429: "Too many requests",
+  };
+
+  if (statusCode >= 500) {
+    console.error("Request failed", { statusCode, method: req.method });
+  }
+
+  res.status(statusCode).json({
     success: false,
-    message: err.message || "Internal server error",
+    message:
+      statusCode < 500
+        ? messages[statusCode] || "Request failed"
+        : "Internal server error",
   });
 });
 

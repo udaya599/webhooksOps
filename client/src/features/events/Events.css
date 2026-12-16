@@ -1,0 +1,60 @@
+
+.events-section {
+  margin-top: 40px;
+}
+
+.events-section > h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.events-section > p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.events-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.event-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.event-card h3 {
+  margin-top: 0;
+  color: #a69eff;
+}
+
+.event-card p {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.event-card details {
+  margin-top: 16px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.event-card summary {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.event-card pre {
+  margin-top: 12px;
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #a9e6c8;
+  font-size: 12px;
+}

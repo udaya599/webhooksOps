@@ -1,0 +1,89 @@
+
+#endpoints > section {
+  margin-top: 40px;
+}
+
+#endpoints > section > h2 {
+  font-size: 23px;
+  margin-bottom: 24px;
+}
+
+#endpoints > section > form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 850px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+#endpoints > section > form h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+}
+
+#endpoints > section input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+
+#endpoints > section input:focus {
+  border-color: var(--primary);
+}
+
+#endpoints > section button {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-light);
+  color: var(--text);
+  font-weight: 600;
+}
+
+#endpoints > section form button[type="submit"] {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+#endpoints > section button:hover {
+  border-color: var(--primary);
+}
+
+#endpoints > section > hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+#endpoints > section > article {
+  max-width: 850px;
+  margin: 14px 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+#endpoints > section > article p {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#endpoints > section > article button {
+  margin-right: 10px;
+}
+
+@media (max-width: 600px) {
+  #endpoints > section > form {
+    grid-template-columns: 1fr;
+  }
+}

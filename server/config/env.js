@@ -1,12 +1,10 @@
-
-const dotenv = require("dotenv");
-
-dotenv.config();
+const { isStrongSecretKey } = require("../utils/secretKey");
 
 const requiredVariables = [
   "MONGO_URI",
   "JWT_SECRET",
   "CLIENT_URL",
+  "ENDPOINT_SECRET_ENCRYPTION_KEY",
 ];
 
 function validateEnvironment() {
@@ -20,9 +18,19 @@ function validateEnvironment() {
     );
   }
 
-  if (process.env.JWT_SECRET.length < 32) {
+  if (!isStrongSecretKey(process.env.JWT_SECRET)) {
     throw new Error(
-      "JWT_SECRET must contain at least 32 characters"
+      "JWT_SECRET must be a strong base64-encoded key of at least 32 bytes"
+    );
+  }
+
+  if (
+    !isStrongSecretKey(process.env.ENDPOINT_SECRET_ENCRYPTION_KEY, {
+      exactBytes: 32,
+    })
+  ) {
+    throw new Error(
+      "ENDPOINT_SECRET_ENCRYPTION_KEY must be a strong base64-encoded 32-byte key"
     );
   }
 }
