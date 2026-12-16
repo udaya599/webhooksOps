@@ -257,4 +257,3 @@ GitHub: https://github.com/udaya599
 
 ### 4. Delivery Monitoring
 ![WebhookOps Deliveries](screenshots/04-deliveries.png)
-
