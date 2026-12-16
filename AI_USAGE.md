@@ -1,43 +1,40 @@
+# AI Usage Documentation
 
-# AI Development Experience
+## Project: WebhookOps – Intelligent Webhook Delivery and Recovery Platform
 
-## Tools Used
-- Code0 VS Code Extension
+### AI Tools Used
+- CodeZero
 - ChatGPT
+- Claude
 
-## Activity 1: Project Architecture Review
+### How AI Tools Were Used
 
-**Task:** Inspect the existing WebhookOps project structure
-and identify missing configurations and security improvements.
+AI tools were used as development assistants during the project.
 
-**How Code0 helped:**
-Code0 inspected the actual local workspace and identified
-that the project was a scaffold rather than a working
-MERN application.
+1. **Understanding requirements:** Helped clarify technical requirements and break down complex features into smaller implementation tasks.
+2. **Implementation guidance:** Helped explore approaches for webhook delivery, retry mechanisms, idempotency, authentication, and database operations.
+3. **Debugging:** Assisted in understanding errors and investigating possible solutions.
+4. **Testing:** Helped identify edge cases and suggest test scenarios for backend functionality.
+5. **Documentation:** Assisted in organizing project documentation and explaining technical decisions.
 
-It recommended separating Express application setup
-from server startup, validating environment variables,
-and improving webhook security and retry architecture.
+### Independent Verification
 
-**Independent verification:**
-Reviewed the actual project files and confirmed that
-the server entry point, environment example, Git ignore
-files and frontend configuration were incomplete.
+AI-generated suggestions were not accepted blindly.
 
-**Outcome:**
-Established a plan for a modular MERN application.
+- Reviewed and adapted suggested code before using it.
+- Ran the backend test suite and checked the results.
+- Verified API functionality using actual requests.
+- Tested webhook delivery and replay functionality.
+- Built the frontend for production to verify compilation.
+- Reviewed the final implementation and resolved identified issues.
 
-## Activity 2: Webhook Delivery Engine
-Not started.
+### Testing Results
 
-## Activity 3: Retry Mechanism
-Not started.
+- Backend automated tests: 78 passed.
+- Backend test failures: 0.
+- Frontend production build: Successful.
+- Git commit: `1286f46`
 
-## Activity 4: Idempotency and Recovery
-Not started.
+### Developer Responsibility
 
-## Activity 5: Testing and Debugging
-Not started.
-
-## Limitations
-To be documented after implementation and testing.
+I was responsible for understanding, integrating, testing, and verifying the project implementation. AI tools were used as supporting assistants, not as substitutes for understanding the code or validating its behavior.
