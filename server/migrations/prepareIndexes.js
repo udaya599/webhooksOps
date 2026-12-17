@@ -1,4 +1,5 @@
-
+require("dotenv").config();
+require("dns").setServers(["8.8.8.8"]);
 async function prepareIndexes({
   User,
   WebhookEndpoint,
@@ -35,12 +36,12 @@ async function runMigration() {
     });
 
     console.log("Database indexes prepared successfully");
-  } catch {
-    console.error(
-      "Index preparation failed. Check for duplicate or invalid existing data."
-    );
-    process.exitCode = 1;
-  } finally {
+  }  catch (error) {
+  console.error("Index preparation failed:", error);
+  process.exitCode = 1;
+}
+   
+   finally {
     await mongoose.disconnect();
   }
 }
